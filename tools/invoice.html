@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>請求額・源泉徴収 計算｜セカイツールズ（無料・登録不要）</title><meta name="description" content="報酬額から消費税と源泉徴収税額（10.21%／100万円超は20.42%）を引いた振込額を出します。">
+<link rel="canonical" href="https://rondon0900-design.github.io/sekaitools/tools/invoice.html"><meta property="og:title" content="請求額・源泉徴収 計算｜セカイツールズ（無料・登録不要）">
+<meta property="og:description" content="報酬額から消費税と源泉徴収税額（10.21%／100万円超は20.42%）を引いた振込額を出します。"><meta property="og:type" content="website">
+<meta property="og:image" content="https://rondon0900-design.github.io/sekaitools/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a class="logo" href="../index.html">セカイツールズ</a>
+<nav><a href="../index.html#tools">無料ツール</a><a href="../index.html#shop">テンプレート</a><a href="../index.html#order">作成のご依頼</a></nav></header>
+
+<main><section><h1>請求額・源泉徴収 計算</h1><p>報酬額から消費税と源泉徴収税額（10.21%／100万円超は20.42%）を引いた振込額を出します。 入力内容はこのブラウザの中だけで計算し、どこにも送信しません。</p>
+<form id="f" class="calc" onsubmit="return false"><label>報酬額（税抜） <input id="amount" type="number" value="50000"> 円</label>
+<label>消費税率 <select id="taxRate"><option value="10">10%</option><option value="8">8%（軽減税率）</option><option value="0">0%（免税・不課税）</option></select></label>
+<label class="check"><input id="withholding" type="checkbox" checked> 源泉徴収される（個人への原稿料・デザイン料など）</label></form>
+<table id="res" class="res"></table><p class="note">源泉徴収税額は国税庁の No.2795（原稿料や講演料等）の計算式（100万円以下は10.21%、超える部分は20.42%、1円未満切り捨て）です。消費税額が請求書で区分されている場合は税抜額だけに源泉徴収をかけています。消費税は書類ごと・税率ごとに1回切り捨てています。</p></section><section><h2>毎回の計算を表で残すなら</h2><div class="grid one"><a class="card" href="https://sekai-tools.booth.pm/items/9477100" target="_blank" rel="noopener"><img src="../img/invoice-receipt-template.jpg" alt="" loading="lazy" width="600" height="600">
+<div class="body"><h3>インボイス対応 見積書・請求書・領収書作成テンプレート（Excel＆Googleスプレッドシート）</h3><p>見積書・請求書・領収書を1ファイルで。10%/8%を区分して消費税を自動計算、登録番号の形式チェック付き。</p><span class="price">500円</span><span class="buy">BOOTH で見る</span></div></a></div></section></main><script src="../calc.js"></script><script>
+function v(){var o={};document.querySelectorAll('#f input,#f select').forEach(function(el){o[el.id]=el.type==='checkbox'?el.checked:el.value});return o}
+function out(rows){document.getElementById('res').innerHTML=rows.map(function(r){var u=r[2]===undefined?'円':r[2];var n=typeof r[1]==='number'?r[1].toLocaleString('ja-JP'):r[1];return '<tr><th>'+r[0]+'</th><td>'+n+' '+u+'</td></tr>'}).join('')}
+function run(){var r=SekaiCalc.invoice(v());out([["報酬（税抜）",r.base],["消費税",r.tax],["源泉徴収税額",-r.withholding],["振込額（請求書の差引請求額）",r.total]]);}
+document.getElementById('f').addEventListener('input',run);run();</script>
+<footer><p>セカイツールズ ／ 販売は <a href="https://sekai-tools.booth.pm/">BOOTH（sekai-tools）</a> で行っています。</p>
+<p>このサイトの文章・ツール・テンプレートは AI（Claude）を使って作り、動作を確認して公開しています。計算結果は目安です。税金の最終判断は国税庁の案内や税理士にご確認ください。</p></footer>
+</body></html>

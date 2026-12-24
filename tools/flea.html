@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フリマ利益 計算｜セカイツールズ（無料・登録不要）</title><meta name="description" content="販売価格から手数料・送料・仕入れ値・梱包材を引いた手元に残る利益を出します。">
+<link rel="canonical" href="https://rondon0900-design.github.io/sekaitools/tools/flea.html"><meta property="og:title" content="フリマ利益 計算｜セカイツールズ（無料・登録不要）">
+<meta property="og:description" content="販売価格から手数料・送料・仕入れ値・梱包材を引いた手元に残る利益を出します。"><meta property="og:type" content="website">
+<meta property="og:image" content="https://rondon0900-design.github.io/sekaitools/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="top"><a class="logo" href="../index.html">セカイツールズ</a>
+<nav><a href="../index.html#tools">無料ツール</a><a href="../index.html#shop">テンプレート</a><a href="../index.html#order">作成のご依頼</a></nav></header>
+
+<main><section><h1>フリマ利益 計算</h1><p>販売価格から手数料・送料・仕入れ値・梱包材を引いた手元に残る利益を出します。 入力内容はこのブラウザの中だけで計算し、どこにも送信しません。</p>
+<form id="f" class="calc" onsubmit="return false"><label>販売価格 <input id="price" type="number" value="3000"> 円</label>
+<label>販売手数料 <input id="feeRate" type="number" value="10" step="0.1"> %（メルカリは10%）</label>
+<label>送料 <input id="shipping" type="number" value="210"> 円</label>
+<label>仕入れ値 <input id="cost" type="number" value="1000"> 円</label>
+<label>梱包材 <input id="packing" type="number" value="50"> 円</label></form>
+<table id="res" class="res"></table><p class="note">手数料は1円未満を切り捨てています。手数料率や送料は各サービスの最新の案内でご確認ください。</p></section><section><h2>毎回の計算を表で残すなら</h2><div class="grid one"><a class="card" href="https://sekai-tools.booth.pm/items/9477233" target="_blank" rel="noopener"><img src="../img/fleamarket-profit-tracker.jpg" alt="" loading="lazy" width="600" height="600">
+<div class="body"><h3>【メルカリ・フリマ対応】売上・純利益自動計算シート（送料・手数料プリセット付）</h3><p>メルカリなどの手数料・送料を引いた純利益を自動計算。送料プリセット付き。</p><span class="price">500円</span><span class="buy">BOOTH で見る</span></div></a></div></section></main><script src="../calc.js"></script><script>
+function v(){var o={};document.querySelectorAll('#f input,#f select').forEach(function(el){o[el.id]=el.type==='checkbox'?el.checked:el.value});return o}
+function out(rows){document.getElementById('res').innerHTML=rows.map(function(r){var u=r[2]===undefined?'円':r[2];var n=typeof r[1]==='number'?r[1].toLocaleString('ja-JP'):r[1];return '<tr><th>'+r[0]+'</th><td>'+n+' '+u+'</td></tr>'}).join('')}
+function run(){var r=SekaiCalc.flea(v());out([["販売手数料",-r.fee],["手元に残る利益",r.profit],["利益率",r.margin,"%"]]);}
+document.getElementById('f').addEventListener('input',run);run();</script>
+<footer><p>セカイツールズ ／ 販売は <a href="https://sekai-tools.booth.pm/">BOOTH（sekai-tools）</a> で行っています。</p>
+<p>このサイトの文章・ツール・テンプレートは AI（Claude）を使って作り、動作を確認して公開しています。計算結果は目安です。税金の最終判断は国税庁の案内や税理士にご確認ください。</p></footer>
+</body></html>
